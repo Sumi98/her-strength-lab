@@ -1,11 +1,210 @@
 ---
-import Welcome from '../components/Welcome.astro';
-import Layout from '../layouts/Layout.astro';
+import Layout from "../layouts/Layout.astro";
+import { SITE } from "../config";
 
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
+const cards = [
+  { icon: "dumbbell", title: "Getting stronger", text: "You want strength, energy and confidence, and a plan that builds it step by step, at any starting point." },
+  { icon: "plate", title: "Losing weight", text: "The old rules (eat less, do more cardio) stop working. We help you fuel your body and train smart, without crash dieting." },
+  { icon: "heart", title: "Postpartum", text: "Rebuilding strength after pregnancy at your pace, with realistic sessions that fit life with a baby. We work alongside your doctor or pelvic health physio." },
+  { icon: "moon", title: "Perimenopause", text: "Sleep, mood, energy and body shape can all shift. We build a plan that adjusts to how you feel from week to week." },
+  { icon: "sun", title: "Menopause", text: "Strength training and good nutrition matter more than ever for muscle, bones and energy. Training that respects joints, hot flashes and low-energy days." },
+  { icon: "clock", title: "A very busy schedule", text: "Short, repeatable sessions that fit around work, family and everything else on your plate." },
+].map((c, i) => ({ ...c, image: SITE.cardPhotos[i] || "" }));
+
+const doing = [
+  { word: "nutrition", text: "Eating to feel strong. Simple, realistic nutrition with enough protein, and no crash dieting." },
+  { word: "training", text: "Strength training built for your stage of life. Full-body sessions that protect muscle and bones, taught with good form." },
+  { word: "your week", text: "Workouts that fit your schedule. Short sessions you can actually repeat, at home or in the gym." },
+  { word: "recovery", text: "Sleep, stress and symptoms. Adjustments for hot flashes, sore joints and low-energy days." },
+  { word: "support", text: "Someone in your corner. Check-ins and accountability, and a plan that adapts as you do." },
+];
+
+const ticker = ["Strength", "Nutrition", "Postpartum", "Perimenopause", "Menopause", "Busy schedules"];
 ---
 
 <Layout>
-	<Welcome />
+  <header class="site-header bg-green">
+    <div class="wrap">
+      <a class="brand" href="/"><i></i>{SITE.name}<i></i></a>
+      <nav class="nav" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#who">Who we help</a>
+        <a href="#what">What we do</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero has-corner corner-hero bg-beige">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 class="display">Strong after <em>35</em></h1>
+          <p class="sub">
+            Strength and nutrition coaching for women over 35. For the woman who wants to get stronger, is struggling to lose
+            weight, or is moving through postpartum, perimenopause or menopause, with a very full schedule.
+          </p>
+          <div class="actions">
+            <a class="btn btn-fill" href="#what">What we do</a>
+            <a class="btn" href="#contact">Say hello</a>
+          </div>
+        </div>
+
+        <div class="frame">
+          <div class="frame-back" aria-hidden="true"></div>
+          <div class="frame-outer">
+            <div class="frame-inner">
+              {SITE.photoUrl ? (
+                <img src={SITE.photoUrl} alt={SITE.photoAlt} />
+              ) : (
+                <svg viewBox="0 0 200 300" fill="none" stroke="#555815" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                  <defs>
+                    <path id="leaf" d="M0 0 C 26 -10 44 -36 40 -64 C 12 -58 -6 -30 0 0 Z" fill="#E6DCCB" />
+                  </defs>
+                  <path d="M100 290 C 98 220 102 140 100 40" />
+                  <use href="#leaf" transform="translate(100 250) rotate(-10)" />
+                  <use href="#leaf" transform="translate(100 214) scale(-1 1) rotate(-12)" />
+                  <use href="#leaf" transform="translate(100 172) rotate(-4)" />
+                  <use href="#leaf" transform="translate(100 130) scale(-1 1) rotate(-6)" />
+                  <use href="#leaf" transform="translate(100 88) rotate(0)" />
+                  <use href="#leaf" transform="translate(100 52) scale(-1 1) rotate(4) scale(0.8)" />
+                </svg>
+              )}
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="words-band bg-sand">
+      <div class="words-track">
+        {[0, 1].map((n) => (
+          <ul class="words" aria-hidden={n === 1 ? "true" : undefined}>
+            {[...ticker, ...ticker].map((t) => <li>{t}</li>)}
+          </ul>
+        ))}
+      </div>
+    </div>
+
+    <section class="section bg-beige" id="about">
+      <div class="wrap">
+        <p class="script-line">about us</p>
+        <p class="quote">Your body did not stop working. Your plan stopped fitting.</p>
+        <div class="about-grid">
+          <p>
+            Her Strength Lab is strength and nutrition coaching for women over 35. We work with women who want to get stronger,
+            women who are struggling to lose weight, and women moving through postpartum, perimenopause or menopause.
+          </p>
+          <p>
+            Most programs were built for 25-year-olds. We build plans around your hormones, your joints, your energy and your
+            calendar, so you can eat well, train with confidence and fit it all into a busy life. No crash diets and no
+            punishing workouts.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section has-corner corner-sand bg-sand" id="who">
+      <div class="wrap">
+        <h2 class="display">Who we <em>help</em></h2>
+        <p class="lede">If you are a woman over 35 and any of this sounds like you, you are in the right place.</p>
+
+        <ul class="cards">
+          {cards.map((c) => (
+            <li>
+              <article class="card">
+                <div class="card-photo">
+                  {c.image ? (
+                    <img src={c.image} alt="" loading="lazy" />
+                  ) : (
+                    <>
+                      {c.icon === "dumbbell" && (
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#E6DCCB" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M13 20h14" /><path d="M7 14v12M11 11v18M29 11v18M33 14v12" /></svg>
+                      )}
+                      {c.icon === "plate" && (
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#E6DCCB" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="12" /><circle cx="20" cy="20" r="6" /></svg>
+                      )}
+                      {c.icon === "heart" && (
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#E6DCCB" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M20 33C8 25 6 17 10 12c3-3 8-2 10 2 2-4 7-5 10-2 4 5 2 13-10 21z" /></svg>
+                      )}
+                      {c.icon === "moon" && (
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#E6DCCB" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M27 7a14 14 0 1 0 8 22A12 12 0 0 1 27 7z" /></svg>
+                      )}
+                      {c.icon === "sun" && (
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#E6DCCB" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="6" /><path d="M20 5v5M20 30v5M5 20h5M30 20h5M9.5 9.5l3.5 3.5M27 27l3.5 3.5M30.5 9.5L27 13M13 27l-3.5 3.5" /></svg>
+                      )}
+                      {c.icon === "clock" && (
+                        <svg viewBox="0 0 40 40" fill="none" stroke="#E6DCCB" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="20" cy="20" r="13" /><path d="M20 12v8l5 3" /></svg>
+                      )}
+                    </>
+                  )}
+                </div>
+                <div class="card-body">
+                  <h3>{c.title}</h3>
+                  <p>{c.text}</p>
+                </div>
+              </article>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section bg-beige" id="what">
+      <div class="wrap">
+        <h2 class="display">What we <em>do</em></h2>
+        <p class="lede">We help you get your nutrition right, fit training into a busy week, and build strength that lasts.</p>
+        <ul class="rows">
+          {doing.map((d) => (
+            <li>
+              <h3>{d.word}</h3>
+              <p>{d.text}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section contact has-corner corner-green bg-green" id="contact">
+      <div class="wrap contact-grid">
+        <div>
+          <h2 class="display">Ready to feel strong <em>again?</em></h2>
+          <p class="lede">
+            Tell us a little about you using the short form and we will be in touch. Prefer Instagram? You can message us there
+            too, and ask for a free call with Hani.
+          </p>
+          <div class="actions">
+            <a class="btn btn-fill" href={SITE.instagramUrl} target="_blank" rel="noopener">Message us on Instagram</a>
+            {SITE.bookingUrl && (
+              <a class="btn" href={SITE.bookingUrl} target="_blank" rel="noopener">Book a free call</a>
+            )}
+          </div>
+          <p class="note">Send us the word READY and we will take it from there.</p>
+        </div>
+
+        {SITE.formId && (
+          <div>
+            <div class="form-frame">
+              <div class="form-embed" data-tf-widget={SITE.formId} data-tf-opacity="100" data-tf-iframe-props="title=Her Strength Lab contact form"></div>
+            </div>
+            <p class="form-fallback">Form not loading? <a href={SITE.formUrl} target="_blank" rel="noopener">Open it in a new tab</a>.</p>
+            <script is:inline src="https://embed.typeform.com/next/embed.js"></script>
+          </div>
+        )}
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer bg-green">
+    <div class="wrap">
+      <div class="row">
+        <a class="brand" href="/"><i></i>{SITE.name}<i></i></a>
+        <p>&copy; {SITE.year} &middot; <a class="handle" href={SITE.instagramUrl} target="_blank" rel="noopener">{SITE.instagramHandle}</a></p>
+      </div>
+      <p class="fine">
+        General education, not medical advice. Check with your doctor, or your pelvic health physio if you are postpartum,
+        before starting any new exercise plan. Results vary from person to person.
+      </p>
+    </div>
+  </footer>
 </Layout>
